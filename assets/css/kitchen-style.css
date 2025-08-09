@@ -1,0 +1,499 @@
+body {
+    font-family: 'Kaisei HarunoUmi-Regular';
+    margin: 0;
+    height: 100vh;
+    /* GANTI 'background.jpg' dengan nama file gambar latar belakang Anda */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('../images/bg-dashboard.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.koki-container {
+    padding: 20px;
+}
+
+.koki-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-bottom: -3.5rem;
+    margin-top: -3rem;
+    margin-right: -2rem;
+    margin-left: -3rem;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.logo-text p {
+    margin: 0;
+    color: #333;
+    font-size: 23px;
+}
+
+
+
+/* Mengganti .user-area yang lama */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Memberi jarak antar elemen */
+    margin-right: 4rem;
+}
+
+/* Style BARU untuk tombol notifikasi */
+.notification-bell {
+    width: 45px;
+    height: 45px;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.notification-bell:hover {
+    background-color: #e9e9e9;
+}
+
+.notification-bell .fa-bell {
+    font-size: 22px;
+    color: #a98d52; /* Warna emas/kuning untuk ikon */
+}
+
+/* Style BARU untuk garis pemisah */
+.separator {
+    height: 40px;
+    width: 1px;
+    background-color: #ddd;
+}
+
+/* Style BARU untuk frame avatar yang kotak */
+.avatar-frame {
+    width: 45px;
+    height: 45px;
+    border-radius: 5px; /* Membuat sudut sedikit tumpul, bukan bulat */
+    overflow: hidden; /* Memastikan gambar tidak keluar dari frame */
+}
+
+/* Mengganti .avatar yang lama agar pas dengan frame */
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar memenuhi frame tanpa distorsi */
+}
+
+/* Mengganti .user-info yang lama agar nama dan jabatan tersusun ke bawah */
+.user-info {
+    display: flex;
+    flex-direction: column; /* Menyusun elemen secara vertikal */
+}
+
+/* Style BARU untuk nama pengguna */
+.user-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Style BARU untuk peran/jabatan pengguna */
+.user-role {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Ganti .order-grid yang lama dengan ini */
+.order-grid {
+    background-color: #fff;
+    border: 2px solid #004D40;
+    border-radius: 0px;
+    /* Hapus padding atas agar nav menempel */
+    padding: 0 20px 20px 20px; 
+    max-height: 69vh; /* Batasi tinggi kontainer, misal: 65% dari tinggi layar */
+    overflow-y: auto; /* Tampilkan scrollbar vertikal jika konten meluap */
+}
+
+/* Ganti .koki-nav yang lama dengan ini */
+.koki-nav {
+    display: flex; /* Membuat item nav berjajar */
+    margin-bottom: 0px;
+    border-bottom: 1px solid #ddd; /* Garis bawah untuk seluruh nav */
+    /* Hapus margin-bottom jika ada */
+}
+
+/* Ganti .koki-nav a yang lama dengan ini */
+.koki-nav a {
+    text-decoration: none;
+    color: #333;
+    padding: 12px 20px;
+    border: 2px solid transparent; /* Border awal transparan */
+    border-bottom: none; /* Hapus border bawah dari link */
+    margin-right: 5px;
+    margin-top: -1px; /* Trik agar menyatu dengan border atas card */
+    position: relative;
+    top: 1px; /* Trik agar garis bawah link menutupi garis bawah nav */
+    background-color: #f9f9f9;
+    border-color: #004D40;
+    color: #004D40;
+    border-radius: 5px 5px 0 0; /* Sudut tumpul hanya di atas */
+}
+
+/* Ganti .koki-nav a.active yang lama dengan ini */
+.koki-nav a.active {
+    background-color: #004D40; /* Latar belakang putih untuk tab aktif */
+    border-color: #004D40; /* Border di sisi kiri, atas, dan kanan */
+    border-bottom: 1px solid #004D40; /* Border bawah putih agar menyatu dengan konten */
+    font-weight: bold;
+    color: #fff;
+}
+.koki-nav a:hover {
+    background-color: #004D40; /* Latar belakang putih untuk tab aktif */
+    border-color: #004D40; /* Border di sisi kiri, atas, dan kanan */
+    border-bottom: 1px solid #004D40; /* Border bawah putih agar menyatu dengan konten */
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3); /* <-- Ditambah efek "glow" */
+}
+
+.queue-title {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    
+    
+    gap: 20px;
+}
+
+/* GANTI SEMUA STYLE CARD LAMA DENGAN INI */
+
+.order-card-wrapper {
+    position: relative;
+    padding-top: 20px; /* Memberi ruang untuk tombol Update di atas */
+}
+
+.update-form {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    z-index: 10;
+}
+
+.btn-update {
+    background-color: #fff;
+    border: 1px solid #333;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #004D40;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+.btn-update:hover {
+    background-color: #004D40; /* Latar belakang putih untuk tab aktif */
+    border-color: #004D40; /* Border di sisi kiri, atas, dan kanan */
+    border-bottom: 1px solid #004D40; /* Border bawah putih agar menyatu dengan konten */
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3); /* <-- Ditambah efek "glow" */
+}
+.btn-detail:hover {
+    background-color: #004D40; /* Latar belakang putih untuk tab aktif */
+    border-color: #004D40; /* Border di sisi kiri, atas, dan kanan */
+    border-bottom: 1px solid #004D40; /* Border bawah putih agar menyatu dengan konten */
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3); /* <-- Ditambah efek "glow" */
+}
+
+.order-card {
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #f0f0f0; /* Warna abu-abu muda */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.table-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.table-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    background-color: #fff;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.btn-detail {
+    padding: 5px 15px;
+    border: 1px solid #333;
+    background-color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card-body {
+    padding: 0 15px 15px 15px;
+    flex-grow: 1;
+    min-height: 100px;
+}
+
+.item-count {
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
+
+.item-list {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+.order-id-label, .order-status-label {
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    color: #fff;
+    width: 48;
+    box-sizing: border-box;
+}
+
+.order-id-label {
+    background-color: #C4970E; /* Warna emas/coklat */
+    border: 1px solid #333;
+}
+
+.order-status-label {
+    background-color: #D32F2F; /* Warna default emas/coklat */
+    border: 1px solid #333;
+}
+
+.order-status-label.cooking {
+    /* Bisa diberi warna berbeda jika mau */
+    background-color: #C4970E;
+    color: #fff;
+}
+.order-status-label.ready {
+    background-color: #28a745; /* Warna hijau untuk status ready */
+    color: #fff;
+}
+
+/* === STYLE UNTUK LAYOUT DUA KOLOM === */
+
+.koki-main-content {
+    display: grid;
+    /* Tentukan template kolom. Kolom kiri fleksibel, kolom kanan 400px */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+    align-items: flex-start;
+    transition: grid-template-columns 0.4s ease-in-out;
+}
+
+.koki-main-content.show-detail-panel {
+    /* Layout menjadi 2 kolom: grid utama dan panel detail 400px */
+    grid-template-columns: 1fr 400px;
+}
+
+/* === STYLE UNTUK PANEL DETAIL DI SAMPING === */
+
+.detail-panel {
+    background-color: #fff;
+    border: 2px solid #333;
+    border-radius: 5px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+
+    /* DEFAULT: Panel benar-benar disembunyikan dan tidak memakan tempat */
+    display: none;
+    opacity: 0; /* Untuk transisi fade-in */
+    transition: opacity 0.4s ease-in-out;
+}
+
+.detail-panel.active {
+    /* Saat aktif, panel akan ditampilkan */
+    display: block;
+    opacity: 1;
+}
+
+.panel-title {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.panel-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+}
+
+/* === Properti untuk KONTEN di dalam panel detail === */
+
+.panel-content .modal-header {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-content .modal-header .order-id-label {
+    display: inline-block; /* Agar label tidak full width */
+}
+
+.panel-content .modal-table-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-content .modal-table-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.panel-content .modal-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Memberi jarak antar item menu */
+}
+
+.panel-content .modal-item-list span {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.panel-content .notes-section {
+    margin-top: 20px;
+}
+
+.panel-content .notes-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.panel-content .notes-section textarea {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    resize: vertical;
+    background-color: #e9e9e9;
+    font-family: inherit;
+    box-sizing: border-box; /* Pastikan padding tidak menambah lebar */
+}
+
+/* ============== CSS BARU UNTUK PANEL UPDATE ============== */
+
+/* Opsi status menggunakan radio button */
+.status-options {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+}
+
+.status-options p {
+    margin-top: 0;
+    font-weight: bold;
+    color: #555;
+}
+
+.status-options label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.status-options input[type="radio"] {
+    margin-right: 10px;
+    /* Membuat radio button lebih besar dan mudah diklik */
+    transform: scale(1.3);
+    accent-color: #004D40; /* Warna centang radio button */
+}
+
+/* Footer panel untuk tombol update */
+.panel-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Tombol UPDATE merah yang besar */
+.btn-submit-update {
+    background-color: #D32F2F; /* Warna merah */
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 12px 40px;
+    cursor: pointer;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+.btn-submit-update:hover {
+    background-color: #B71C1C; /* Warna merah lebih gelap */
+    transform: translateY(-2px); /* Efek sedikit terangkat */
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+}

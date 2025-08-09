@@ -1,0 +1,328 @@
+body {
+    font-family: 'Kaisei HarunoUmi-Regular';
+    margin: 0;
+    /* Gunakan min-height: 100vh; agar body tidak terlalu pendek */
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('../images/bg-dashboard.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Penting agar background tidak scroll bersama konten */
+    display: flex; /* Gunakan flexbox untuk body agar bisa menengahkan konten */
+    flex-direction: column; /* Mengatur konten vertikal */
+    align-items: center; /* Menengahkan horizontal elemen flex */
+}
+
+.dashboard-container {
+    padding: 20px;
+    width: 100%; /* Agar header mengambil lebar penuh */
+    box-sizing: border-box; /* Pastikan padding tidak menambah lebar total */
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100%; /* Pastikan header memenuhi dashboard-container */
+    padding: 0 20px; /* Tambahkan padding agar tidak terlalu mepet ke tepi container */
+    box-sizing: border-box;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-bottom: -3.5rem;
+    margin-top: -3rem;
+    margin-right: -2rem;
+    margin-left: -3rem;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.logo-text p {
+    margin: 0;
+    color: #333;
+    font-size: 23px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 4rem;
+}
+
+.notification-bell {
+    width: 45px;
+    height: 45px;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.notification-bell:hover {
+    background-color: #e9e9e9;
+}
+
+.notification-bell .fa-bell {
+    font-size: 22px;
+    color: #a98d52;
+}
+
+.separator {
+    height: 40px;
+    width: 1px;
+    background-color: #ddd;
+}
+
+.avatar-frame {
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+.user-role {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Styling untuk kotak besar dashboard utama (konten putih mengambang) */
+.main-dashboard-box {
+    background-color: #FFFFFF; /* Latar belakang putih */
+    border: 2px solid #004C41; /* Border hijau gelap */
+    border-radius: 10px; /* Sudut membulat */
+    padding: 20px; /* Padding di dalam kotak */
+    margin-top: 50px; /* Jarak dari elemen di atasnya (header) */
+    margin-bottom: 50px; /* Jarak dari footer navigasi */
+    width: 80%; /* Lebar kotak, sesuaikan sesuai gambar */
+    max-width: 900px; /* Batas lebar maksimum, sesuaikan */
+    min-height: 450px; /* Tinggi minimal, sesuaikan agar cukup besar */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Bayangan yang lebih menonjol */
+    position: relative; /* Penting untuk penempatan titik-titik */
+    display: flex; /* Untuk tata letak konten di dalamnya */
+    flex-direction: column;
+    align-items: center; /* Menengahkan konten di dalamnya secara horizontal */
+}
+
+/* Styling untuk tiga titik di kiri atas (tetap sama) */
+.box-header-dots {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.box-header-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.box-header-dots .dot.red { background-color: #FF605C; }
+.box-header-dots .dot.yellow { background-color: #FFBD44; }
+.box-header-dots .dot.green { background-color: #00CA4E; }
+
+/* --- Styling untuk Konten Statistik Dashboard --- */
+.dashboard-content {
+    display: flex;
+    justify-content: space-between; /* Menjajarkan kiri dan kanan */
+    align-items: flex-start; /* Menjajarkan ke atas */
+    padding-top: 40px; /* Jarak dari titik-titik atas */
+    gap: 40px; /* Jarak antar kolom kiri dan kanan */
+    width: 100%; /* Memastikan konten mengisi lebar box */
+    box-sizing: border-box; /* Memasukkan padding dalam lebar */
+    flex-grow: 1; /* Agar konten mengisi ruang vertikal yang tersedia */
+}
+
+.left-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Jarak antar kartu di kolom kiri */
+    flex-basis: 45%; /* Mengambil sebagian lebar dari gambar */
+    min-width: 300px; /* Lebar minimal untuk stat card */
+    padding-left: 20px; /* Jarak dari border kiri main-dashboard-box */
+}
+
+.right-stat {
+    flex-basis: 55%; /* Mengambil sisa lebar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Menengahkan Todays Revenue secara vertikal */
+    align-items: flex-start; /* Menjajarkan ke kiri */
+    padding-left: 40px; /* Padding lebih besar dari tepi */
+    border-left: 1px solid #eee; /* Garis pemisah vertikal */
+}
+
+.stat-card {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Memastikan semua elemen flex di dalam card rata tengah horizontal */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.card-icon-title i {
+    font-size: 28px;
+    color: #a98d52; /* Warna ikon */
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.card-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #004C41; /* Hijau gelap untuk nilai utama */
+    margin: 10px 0 0 0; /* <-- Ini adalah margin yang mendorong ke kanan */
+    /* Ganti margin menjadi 0 atau gunakan auto untuk pemusatan jika display flex tidak digunakan pada parent langsung */
+    /* margin: 10px auto 0 auto; */ /* Contoh untuk pemusatan dengan auto margin jika display block */
+
+    /* Cara paling efektif: Gunakan flexbox pada card-value itu sendiri jika hanya ada angka */
+    display: flex; /* <-- Ubah menjadi flex */
+    justify-content: center; /* <-- Pusat konten flex secara horizontal */
+    width: 100%; /* Pastikan ini mengambil lebar penuh */
+    padding: 0; /* Pastikan tidak ada padding yang mendorong */
+}
+
+.card-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 15px 0;
+}
+
+.sub-stats {
+    display: flex;
+    justify-content: space-around; /* Menjajarkan sub-statistik */
+    width: 100%;
+}
+
+.sub-stat-item {
+    text-align: center;
+}
+
+.sub-stat-label {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+}
+
+.sub-stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 5px 0 0 0;
+}
+
+.main-stat-title {
+    font-size: 36px; /* Lebih besar untuk "Todays Revenue" */
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+}
+
+.main-stat-value {
+    font-size: 48px; /* Ukuran sangat besar untuk nilai pendapatan */
+    font-weight: bold;
+    color: #004C41; /* Hijau gelap */
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Styling untuk bagian footer navigasi */
+.navigation-buttons-footer {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    background-color: #333;
+    border-radius: 30px;
+    padding: 10px 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+/* Style untuk link pembungkus tombol */
+.nav-btn-footer-link {
+    text-decoration: none; /* Menghilangkan garis bawah default pada link */
+    color: inherit; /* Mewarisi warna teks */
+    display: flex; /* Membuat link menjadi flex container agar tombol di dalamnya bisa diatur */
+    align-items: center; /* Menengahkan tombol di dalam link */
+    justify-content: center;
+}
+
+.nav-btn-footer {
+    background: transparent;
+    border: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-btn-footer:hover {
+    background-color: #555;
+    border-radius: 20px;
+}
+
+.nav-btn-footer i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.nav-btn-footer span {
+    font-size: 14px;
+}

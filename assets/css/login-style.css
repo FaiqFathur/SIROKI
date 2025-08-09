@@ -1,0 +1,352 @@
+/* General Styling */
+body {
+    font-family: 'Kaisei HarunoUmi-Regular';
+    margin: 0;
+    height: 100vh;
+    /* GANTI 'background.jpg' dengan nama file gambar latar belakang Anda */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/bg-login.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Container & Card */
+.login-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.login-card {
+    max-width: 390px;
+    max-height: auto;
+    margin: auto;
+    background-color: rgba(255, 255, 255, 0.60);
+    padding: 20px;
+    border-radius: 0px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.logo {
+    width: 300px;
+    height: auto;
+    margin-bottom: -4.9rem;
+    margin-top: -3.2rem;
+}
+
+h2 {
+    margin: 0;
+    font-weight: 600;
+    color: #222;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #222;
+    margin-bottom: 2rem;
+    font-family: "Kaisei HarunoUmi";
+    font-size: 17px;
+}
+
+/* Form Styling */
+form {
+    text-align: left;
+}
+
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 0.4rem;
+    margin-top: -1rem;
+    font-family: "Kaisei HarunoUmi";
+    
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #999;
+    border-radius: 8px;
+    box-sizing: border-box; /* Important for padding */
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:hover {
+  border-color: #004D40; /* <-- Warna border berubah saat mouse di atasnya */
+  box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3); /* <-- Ditambah efek "glow" */
+}
+
+.input-group input:focus {
+  outline: none; 
+  border-color: #004D40; /* <-- Warna border tetap hijau gelap */
+  box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3); /* <-- Ditambah efek "glow" */
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#togglePassword {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+}
+
+.options {
+    text-align: right;
+    margin-bottom: 1.0rem;
+    font-family: "Kaisei HarunoUmi";
+}
+
+.options a {
+    color: #00695C;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.options a:hover {
+    color: #00382e;
+    text-decoration: underline;
+}
+
+.forgot-password {
+    font-size: 0.85rem;
+    color: #00695C; /* Warna hijau gelap */
+    text-decoration: none;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 10px;
+    background-color: #004D40; /* Warna hijau dari desain */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Kaisei HarunoUmi';
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #00382e;
+}
+
+.signup-link {
+    margin-top: 0.1rem;
+    font-size: 0.9rem;
+    color: #222;
+}
+
+.signup-link a {
+    color: #00695C;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: #00382e;
+    text-decoration: underline;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+.label_sign_in {
+    font-family: "Kaisei HarunoUmi";
+    font-size: 32px;
+    margin-top: 0.7rem;
+    margin-bottom: -0.5rem;
+}
+
+
+/* === STYLE TAMBAHAN UNTUK HALAMAN SIGN UP === */
+
+.login-card--wide {
+    max-width: 650px; /* Atur lebar yang lebih besar di sini */
+    max-height: auto; /* Atur lebar yang lebih besar di sini */
+}
+
+/* Membuat layout grid 2 kolom untuk form */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom dengan lebar yang sama */
+    gap: 15px 20px; /* Jarak antar baris dan kolom */
+    margin-top: 1.5rem;
+}
+
+/* Mengatur posisi tombol "Next" */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Memindahkan tombol ke kanan */
+    margin-top: 0.1rem;
+}
+
+/* Style untuk tombol "Next" yang lebih kecil */
+.btn-next {
+    /* Mengambil style dasar dari .btn-login */
+    padding: 10px 30px;
+    background-color: #004D40;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Kaisei HarunoUmi';
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-next:hover {
+    background-color: #00382e;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+}
+
+/* Style untuk membuat combo box (select) sama dengan text field */
+.input-group-select {
+    width: 100%;
+    height: 46px;
+    padding: 12px;
+    border: 1px solid #999; /* Menyamakan border dengan input */
+    border-radius: 8px; /* Menyamakan sudut dengan input */
+    box-sizing: border-box;
+    font-size: 1rem; /* Menyamakan ukuran font */
+    font-family: 'Kaisei HarunoUmi-Regular'; /* Menyamakan jenis font */
+    background-color: white;
+    cursor: pointer;
+    
+    /* Menambahkan transisi agar efek focus halus, sama seperti input */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Menghilangkan panah default browser agar bisa diganti jika perlu */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    /* Menambahkan panah custom menggunakan background image (opsional) */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 1em;
+}
+
+/* Menambahkan efek hover yang sama dengan text field */
+.input-group-select:hover {
+  border-color: #004D40;
+  box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3);
+}
+
+/* Menambahkan efek focus yang sama dengan text field */
+.input-group-select:focus {
+    outline: none; 
+    border-color: #004D40;
+  box-shadow: 0 0 0 3px rgba(0, 77, 64, 0.3);
+}
+
+/* Membuat tulisan default pada select box berwarna abu-abu seperti placeholder */
+.input-group-select:required:invalid {
+    color: #757575;
+}
+
+/* Memastikan tulisan pada pilihan (option) di dalam dropdown tetap berwarna hitam */
+.input-group-select option {
+    color: #222;
+}
+
+/* === STYLE TAMBAHAN UNTUK HALAMAN VERIFIKASI === */
+
+/* Container untuk 6 kotak input kode */
+.verification-code-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Jarak antar kotak */
+    margin-top: 0.5rem;
+}
+
+/* Style untuk setiap kotak input kode */
+.verification-code-input {
+    width: 45px;
+    height: 55px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: 1px solid #999;
+    border-radius: 8px;
+}
+
+/* Tautan untuk kirim ulang kode */
+.resend-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.resend-link a {
+    color: #00695C;
+    font-weight: 600;
+    text-decoration: none;
+}
+.resend-link a:hover {
+    color: #00382e;
+    text-decoration: underline;
+}
+
+
+/* Container untuk tombol Back dan Next */
+.form-actions-verification {
+    display: flex;
+    justify-content: space-between; /* Membuat tombol terpisah di ujung kiri dan kanan */
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+/* Style untuk tombol Back */
+.btn-back {
+    padding: 10px 30px;
+    background-color: #004D40;
+    color: white;
+    border: 2px solid #004D40;
+    border-radius: 8px;
+    font-family: 'Kaisei HarunoUmi-Regular'; /* Menyamakan jenis font */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    text-decoration: none;  
+}
+
+.btn-back:hover {
+    background-color: #00382e;
+    color: white;
+}
+
+

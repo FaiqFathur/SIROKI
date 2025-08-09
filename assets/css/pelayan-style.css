@@ -1,0 +1,1814 @@
+body {
+    font-family: 'Kaisei HarunoUmi-Regular';
+    margin: 0;
+    height: 100vh;
+    /* GANTI 'background.jpg' dengan nama file gambar latar belakang Anda */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('../images/bg-dashboard.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- UTAMA & LAYOUT --- */
+.waiter-dashboard {
+    padding: 20px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-bottom: -3.5rem;
+    margin-top: -3rem;
+    margin-right: -2rem;
+    margin-left: -3rem;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.logo-text p {
+    margin: 0;
+    color: #333;
+    font-size: 23px;
+}
+
+
+
+/* Mengganti .user-area yang lama */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Memberi jarak antar elemen */
+    margin-right: 4rem;
+}
+
+/* Style BARU untuk tombol notifikasi */
+.notification-bell {
+    width: 45px;
+    height: 45px;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.notification-bell:hover {
+    background-color: #e9e9e9;
+}
+
+.notification-bell .fa-bell {
+    font-size: 22px;
+    color: #a98d52; /* Warna emas/kuning untuk ikon */
+}
+
+/* Style BARU untuk garis pemisah */
+.separator {
+    height: 40px;
+    width: 1px;
+    background-color: #ddd;
+}
+
+/* Style BARU untuk frame avatar yang kotak */
+.avatar-frame {
+    width: 45px;
+    height: 45px;
+    border-radius: 5px; /* Membuat sudut sedikit tumpul, bukan bulat */
+    overflow: hidden; /* Memastikan gambar tidak keluar dari frame */
+}
+
+/* Mengganti .avatar yang lama agar pas dengan frame */
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar memenuhi frame tanpa distorsi */
+}
+
+/* Mengganti .user-info yang lama agar nama dan jabatan tersusun ke bawah */
+.user-info {
+    display: flex;
+    flex-direction: column; /* Menyusun elemen secara vertikal */
+}
+
+/* Style BARU untuk nama pengguna */
+.user-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Style BARU untuk peran/jabatan pengguna */
+.user-role {
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* --- KONTEN UTAMA (KOLOM KIRI & KANAN) --- */
+.dashboard-content {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start; /* Jaga agar kolom sejajar di atas */
+}
+
+.order-container {
+    flex: 1;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.container-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.container-header i {
+    cursor: pointer;
+    color: #888;
+}
+
+/* --- KALENDER --- */
+.calendar-view {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+/* CSS BARU - Ukuran Box Diperbesar */
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Menengahkan konten secara vertikal */
+    padding: 15px 10px; /* Padding atas/bawah lebih besar */
+    border-radius: 0px; /* Sedikit lebih besar */
+    border: 2px solid #b8bebdf2;
+    /* Menggunakan flex-grow agar lebar terbagi rata secara otomatis */
+    flex: 1; 
+    min-height: 70px; /* Menetapkan tinggi minimum */
+
+    /* Properti lain dari sebelumnya */
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Menyesuaikan ukuran font di dalam box */
+.day span { 
+    font-size: 14px; /* Sedikit lebih besar */
+    color: #777; 
+}
+.day .date { 
+    font-weight: bold; 
+    font-size: 22px; /* Jauh lebih besar agar menjadi fokus */
+    margin-top: 5px; 
+    color: #333; 
+}
+
+/* Jangan lupa sesuaikan juga style untuk .day.active */
+.day.active {
+    background-color: #004c416a;
+    box-shadow: 0 4px 10px rgba(0, 77, 64, 0.3);
+}
+.day.active span, .day.active .date {
+    color: #fff; /* Pastikan teks menjadi putih saat aktif */
+}
+
+
+/* --- FITUR SCROLLING DALAM CONTAINER --- */
+.card-list {
+    /* Tinggi maksimal kontainer list. Sesuaikan sesuai kebutuhan */
+    max-height: 47vh;
+    overflow-y: auto; /* Ini yang membuat scrollbar muncul di dalam */
+    padding-right: 10px; /* Jarak agar scrollbar tidak menempel konten */
+}
+
+/* Custom Scrollbar (Opsional, untuk estetika) */
+.card-list::-webkit-scrollbar {
+    width: 6px;
+}
+.card-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.card-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+.card-list::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+
+/* --- STYLE CARD (Reservation & Self Order) --- */
+.guest-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    color: #555;
+    flex-shrink: 0;
+}
+
+/* Reservation Card */
+/* --- Tambahan CSS untuk Kalender --- */
+
+/* Membuat setiap kolom hari bisa diklik */
+.calendar-view .day {
+    text-decoration: none;
+    color: inherit;
+    position: relative; /* Diperlukan untuk positioning indikator */
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.calendar-view .day:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.calendar-view .day.active {
+    box-shadow: 0 4px 10px rgba(0, 77, 64, 0.3);
+}
+
+/* Style untuk indikator jumlah reservasi (lingkaran kuning) */
+.reservation-count {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: #ffab00; /* Warna kuning seperti di desain */
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid white;
+}
+
+.reservation-card {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.card-main, .card-sub, .self-order-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.card-main .guest-info, .self-order-card .guest-info {
+    flex-grow: 1;
+    line-height: 1.3;
+}
+.table-id {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffab00;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: bold;
+}
+.card-sub {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd;
+}
+.progress-bar {
+    flex-grow: 1;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    height: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.progress-bar .progress {
+    background-color: #004D40;
+    height: 100%;
+    border-radius: 20px;
+}
+.progress-bar span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* --- CSS untuk Order List Card --- */
+.order-list-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.order-list-card .card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Warna ikon berdasarkan status */
+.order-list-card .card-icon.cooking {
+    background-color: #f39c12; /* Oranye untuk memasak */
+}
+.order-list-card .card-icon.ready {
+    background-color: #004D40; /* Hijau untuk siap */
+}
+
+.order-list-card .card-info {
+    flex-grow: 1;
+    line-height: 1.4;
+}
+
+.order-list-card .card-info strong {
+    font-size: 16px;
+}
+
+.order-list-card .card-status {
+    display: flex;
+    align-items: center; /* Ini akan menyejajarkan tombol dan label secara vertikal */
+    gap: 10px;
+    margin-left: auto;
+}
+
+.order-list-card .card-status .status-label {
+    font-weight: bold;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    min-width: 120px; /* Lebar minimum agar label seragam */
+}
+/* Tombol konfirmasi baru (ikon centang) */
+.btn-serve-confirm {
+    background-color: #27ae60; /* Warna hijau yang sama */
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%; /* Membuatnya bulat */
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    flex-shrink: 0; /* Mencegah tombol menyusut */
+}
+
+.btn-serve-confirm:hover {
+    background-color: #2ecc71; /* Warna lebih terang saat hover */
+    transform: scale(1.1);
+}
+
+/* Warna label status */
+.status-label.cooking {
+    background-color: #f39c12; /* Oranye */
+}
+.status-label.ready {
+    background-color: #27ae60; /* Hijau */
+}
+
+/* Pesan jika tidak ada order */
+.no-orders {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+}
+
+/* Tombol-tombol */
+.btn-delete-reservation {
+    background: none;
+    border: 1px solid #e57373;
+    color: #e57373;
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-delete-reservation:hover {
+    background: #e57373;
+    border: 1px solid #fff;
+    color: #fff;
+}
+.btn-delete-dashboard {
+    background: none;
+    border: 1px solid #e57373;
+    color: #e57373;
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-delete-dashboard:hover {
+    background: #e57373;
+    border: 1px solid #fff;
+    color: #fff;
+}
+.btn-process {
+    background-color: #004D40;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 0px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+.btn-process:hover {
+    background-color: #004d4091;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 0px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+
+/* --- NAVIGASI BAWAH BARU (FITUR HOVER & DESAIN BARU) --- */
+
+/* Wrapper ini adalah area pemicu. Posisinya fixed di bawah,
+  tapi tidak terlihat. Hover di area ini akan memunculkan navbar.
+*/
+.bottom-nav-wrapper {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;/* Tinggi area pemicu hover */
+    z-index: 100;
+    
+    /* Menggunakan pointer-events agar tidak menghalangi klik di belakangnya */
+    pointer-events: none; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Menempatkan navbar di bagian bawah wrapper */
+}
+
+/* Navbar yang sesungguhnya.
+  Pointer-events diaktifkan kembali agar bisa diklik.
+*/
+.bottom-nav {
+    pointer-events: auto; /* Agar link di dalam navbar bisa diklik */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;    
+    /* Desain baru sesuai gambar */
+    background-color: #161a19c2; /* Warna abu-abu gelap */
+    padding: 10px 40px;
+    border-radius: 30px; /* Membuat bentuk "pill" yang sangat rounded */
+    border: 2px solid #000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    margin-bottom: 30px; /* Jarak dari bawah layar */
+    width: 1000px; 
+    max-width: 90%; /* Batas lebar maksimum di layar kecil */
+    
+    /* Logika Animasi */
+    transform: translateY(116%); /* Awalnya tersembunyi sepenuhnya di bawah */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ATURAN HOVER BARU: 
+  Navbar hanya akan muncul jika kursor berada di dalam .bottom-nav-wrapper
+*/
+.bottom-nav-wrapper:hover .bottom-nav {
+    transform: translateY(50%);
+}
+
+/* Style untuk item di dalam navbar */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #bdc3c7; /* Warna ikon dan teks abu-abu terang */
+    font-size: 12px;
+    padding: 5px;
+    margin-bottom: 0.3rem;
+    transition: color 0.3s;
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.nav-item > i {
+    font-size: 24px; /* Ikon lebih besar */
+    margin-bottom: 10px;
+}
+
+/* Style untuk item yang aktif atau di-hover */
+.nav-item.active, .nav-item:hover {
+    color: #ffffff; /* Warna menjadi putih terang */
+}
+
+
+.nav-item .new-order-circle {
+    width: 30px; /* Ukuran disesuaikan */
+    height: 30px;
+    background-color: transparent; /* Latar belakang transparan */
+    border: 2px solid #bdc3c7; /* Border putih/abu-abu */
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #bdc3c7;
+    font-size: 20px;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+.nav-item .new-order-circle:hover ,
+.nav-item .new-order-circle:hover span {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.nav-item .new-order-circle i {
+    font-size: 18px; /* Atur ukuran ikon '+' di sini */
+    color: #bdc3c7; /* Pastikan warnanya sama dengan teks */
+    transition: color 0.3s;
+}
+.nav-item .new-order-text {
+    position: relative;
+    /* Gunakan nilai negatif untuk 'top' atau positif untuk 'bottom' */
+    top: -5px; 
+}
+
+/* --- CSS untuk Modal Konfirmasi Kustom --- */
+
+/* Lapisan latar belakang gelap */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    
+    /* Awalnya disembunyikan */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* Aturan saat modal aktif */
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Kotak dialog utama */
+.modal-box {
+    background-color: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    
+    /* Animasi saat muncul */
+    transform: scale(0.9);
+    transition: transform 0.3s;
+}
+
+.modal-overlay.active .modal-box {
+    transform: scale(1);
+}
+
+.modal-title {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+}
+
+.modal-text {
+    margin-bottom: 25px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.modal-btn {
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Tombol Batal/Cancel */
+.modal-btn.cancel {
+    background-color: #f1f1f1;
+    color: #555;
+    border: 1px solid #ddd;
+}
+.modal-btn.cancel:hover {
+    background-color: #e7e7e7;
+}
+
+/* Tombol OK/Confirm */
+.modal-btn.confirm {
+    background-color: #004D40; /* Warna hijau tema Anda */
+    color: white;
+}
+.modal-btn.confirm:hover {
+    background-color: #006a5a;
+}
+
+/* --- CSS untuk Panel New Order --- */
+
+/* Panel utama yang slide dari kanan */
+.slide-in-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 450px;
+    max-width: 95%;
+    height: 100%;
+    background-color: #f4f7f6;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.slide-in-panel.active {
+    transform: translateX(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: white;
+}
+.panel-header h2 { margin: 0; font-size: 20px; }
+.panel-close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+}
+
+.panel-body {
+    padding: 25px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Gaya untuk tombol Dine In / Reservation */
+.order-type-selector {
+    display: flex;
+    background-color: #e9eef0;
+    border-radius: 8px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+.type-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #555;
+}
+.type-btn.active {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: #004D40;
+}
+
+.order-id-display {
+    background-color: #e0e0e0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.customer-inputs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.input-group { flex-grow: 1; }
+.input-group.qty { flex-grow: 0; width: 120px; }
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Gaya untuk tombol Indoor / Outdoor */
+.table-area-selector {
+    display: flex;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+.area-tab {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+}
+.area-tab.active {
+    color: #004D40;
+    border-bottom: 2px solid #004D40;
+    margin-bottom: -2px;
+}
+.full-label {
+    background-color: #e74c3c;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    display: none; /* Disembunyikan secara default */
+}
+
+/* Gaya untuk area pemilihan meja */
+.table-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.search-box {
+    flex-grow: 1;
+    position: relative;
+}
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+.search-box input {
+    width: 80%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.status-filters {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.status-filters button {
+    padding: 0 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+.status-filters button.active {
+    background-color: #004D40;
+    color: white;
+    border-radius: 6px;
+}
+
+/* Scroll untuk daftar meja */
+.table-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 250px; /* Tinggi maksimum sebelum scroll muncul */
+    overflow-y: auto;
+    padding: 5px;
+}
+.table-item {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+}
+.table-item[data-table-status="Terisi"],
+.table-item[data-table-status="Reservasi"] {
+    background-color: #f1f1f1;
+    color: #999;
+}
+.table-name { font-weight: bold; flex-grow: 1; }
+.table-capacity { font-size: 12px; margin-right: 10px; }
+
+/* Custom radio button */
+.table-radio input[type="radio"] { display: none; }
+.table-radio label {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    display: block;
+    cursor: pointer;
+    position: relative;
+}
+.table-radio input[type="radio"]:checked + label {
+    border-color: #004D40;
+}
+.table-radio input[type="radio"]:checked + label::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #004D40;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.table-radio input[type="radio"]:disabled + label {
+    cursor: not-allowed;
+    background-color: #e0e0e0;
+}
+
+/* Footer Panel */
+.panel-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 15px;
+    background-color: white;
+}
+.panel-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+.panel-btn.cancel {
+    background: none;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+/* EFEK BARU: Saat hover di tombol Cancel */
+.panel-btn.cancel:hover {
+    background-color: #f1f1f1;
+    border-color: #b0b0b0;
+    transform: translateY(-2px);
+}
+
+.panel-btn.confirm {
+    background-color: #004D40;
+    color: white;
+    border: none;
+}
+
+.panel-btn.confirm:hover {
+    background-color: #006a5a; /* Warna hijau sedikit lebih terang */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- CSS untuk Form Reservasi (Diperbarui) --- */
+/* --- CSS untuk Form Reservasi (Versi Sederhana) --- */
+
+/* Kontainer input tanggal yang baru */
+.date-selector-simple {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+.date-selector-simple > label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+    font-weight: bold;
+}
+.date-selector-simple small {
+    font-size: 12px;
+    color: #999;
+    margin-left: 5px;
+}
+
+/* Wrapper untuk input dan ikon kalender */
+.date-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Input tanggal utama */
+.date-input-wrapper input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* Ikon kalender di dalam input */
+.date-input-wrapper i {
+    position: absolute;
+    right: 15px;
+    color: #888;
+    pointer-events: none; /* Agar ikon tidak bisa diklik */
+}
+
+/* Menghilangkan ikon kalender default dari browser Chrome/Edge */
+.date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+}
+
+/* Pemilihan Waktu (tidak berubah) */
+.time-selector {
+    margin-top: 25px;
+}
+.time-selector > label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+    font-weight: bold;
+}
+.time-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 5px 10px;
+    background-color: white;
+}
+.time-input-group i {
+    color: #888;
+    margin-right: 10px;
+}
+.time-input-group input[type="time"] {
+    border: none;
+    flex-grow: 1;
+    font-size: 16px;
+}
+.time-input-group input[type="time"]:focus {
+    outline: none;
+}
+.person-count {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Tombol Save Order (tidak berubah) */
+.panel-btn.save {
+    background-color: #004D40;
+    color: white;
+    border: none;
+}
+.panel-btn.save:hover {
+    background-color: #006a5a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+/* Pemilihan Waktu */
+.time-selector {
+    margin-top: 25px;
+}
+.time-selector > label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+    font-weight: bold;
+}
+.time-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 5px 10px;
+    background-color: white;
+}
+.time-input-group i {
+    color: #888;
+    margin-right: 10px;
+}
+.time-input-group input[type="time"] {
+    border: none;
+    flex-grow: 1;
+    font-size: 16px;
+}
+.time-input-group input[type="time"]:focus {
+    outline: none;
+}
+.person-count {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Tombol Save Order */
+.panel-btn.save {
+    background-color: #004D40;
+    color: white;
+    border: none;
+}
+.panel-btn.save:hover {
+    background-color: #006a5a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- CSS untuk Halaman Choose Menu --- */
+
+.choose-menu-content {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Kolom Kiri: Daftar Menu */
+.menu-list-container {
+    flex: 2.5; /* Lebih lebar dari sidebar */
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.menu-categories {
+    display: flex;
+    gap: 10px;
+}
+.category-tab {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    font-weight: 500;
+}
+.category-tab.active {
+    background-color: #004D40;
+    color: white;
+    border-color: #004D40;
+}
+
+.menu-search-view {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.menu-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.menu-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+.menu-item-info {
+    margin-bottom: 20px;
+}
+.menu-item-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+.menu-item-info small {
+    color: #888;
+}
+.menu-item-price {
+    line-height: 1.4;
+}
+.menu-item-price span {
+    font-weight: bold;
+    font-size: 16px;
+}
+.menu-item-price .out-of-stock {
+    color: #e74c3c;
+    font-size: 12px;
+    display: block;
+}
+
+/* Kolom Kanan: Detail Pesanan */
+.order-detail-sidebar {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.order-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.order-saved-badge {
+    background-color: #e0f2f1;
+    color: #00796b;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.order-info {
+    padding: 15px 0;
+}
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.customer-info .table-id {
+    background-color: #ffab00;
+}
+
+.order-items-list {
+    max-height: 40vh;
+    overflow-y: auto;
+    padding: 5px;
+}
+.order-item-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.order-item-details {
+    flex-grow: 1;
+}
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+.quantity-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+.quantity-display {
+    font-weight: bold;
+}
+.item-total-price {
+    font-weight: bold;
+}
+
+.order-summary {
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+.order-actions {
+    margin-top: 20px;
+}
+.btn-save-order {
+    width: 100%;
+    padding: 15px;
+    background-color: #004D40;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ============================================= */
+/* === CSS BARU UNTUK ITEM DI DETAIL PESANAN === */
+/* ============================================= */
+/* ============================================= */
+/* === CSS PERBAIKAN UNTUK DETAIL PESANAN === */
+/* ============================================= */
+
+/* Kelas untuk menu yang stoknya habis */
+.menu-item.out-of-stock {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f9f9f9;
+}
+.menu-item.out-of-stock:hover {
+    box-shadow: none;
+    transform: none;
+}
+.menu-item-price .out-of-stock-label {
+    color: #e74c3c;
+    font-size: 12px;
+    font-weight: bold;
+    display: block;
+}
+
+/* Card untuk setiap item di sidebar pesanan */
+.order-detail-sidebar .order-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 5px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 10px;
+}
+
+.order-detail-sidebar .order-item-card:last-child {
+    border-bottom: none;
+}
+
+/* Info nama dan harga item */
+.order-detail-sidebar .order-item-card .item-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.order-detail-sidebar .order-item-card .item-info strong {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.order-detail-sidebar .order-item-card .item-info span {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Kontrol kuantitas (+, -, angka) */
+.order-detail-sidebar .order-item-card .item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f0f2f5; /* Warna abu-abu muda yang netral */
+    border: 1px solid #dde0e3;
+    border-radius: 8px; /* Sudut sedikit tumpul, sesuai tema */
+}
+
+/* Tombol + dan - */
+.order-detail-sidebar .order-item-card .btn-qty {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #333;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.order-detail-sidebar .order-item-card .btn-qty:hover {
+    background-color: #e4e6e9;
+}
+
+.order-detail-sidebar .order-item-card .qty {
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0 4px;
+}
+
+/* Tampilan subtotal per item */
+.order-detail-sidebar .order-item-card .item-subtotal {
+    min-width: 80px;
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #004D40; /* Warna hijau tema */
+}
+
+/* Tombol hapus item (×) */
+.order-detail-sidebar .order-item-card .btn-remove-item {
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    line-height: 26px;
+    text-align: center;
+    transition: all 0.2s;
+}
+.order-detail-sidebar .order-item-card .btn-remove-item:hover {
+    background-color: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+/* ============================================= */
+/* === CSS BARU UNTUK HALAMAN RESERVASI      === */
+/* ============================================= */
+
+.filter-form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-item label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.filter-item input[type="date"],
+.filter-item input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background-color: #004D40;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #006a5a;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    margin-left: auto;
+}
+
+.status-badge.status-dikonfirmasi { background-color: #27ae60; } /* Hijau */
+.status-badge.status-menunggu { background-color: #f39c12; } /* Oranye */
+.status-badge.status-selesai { background-color: #3498db; } /* Biru */
+.status-badge.status-batal { background-color: #e74c3c; } /* Merah */
+
+/* CSS untuk tombol "Lihat Semua" di panel reservasi dashboard */
+.view-all-btn {
+    padding: 10px 20px;
+    background-color: #004D40;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+.view-all-btn:hover {
+    background-color: #006a5a;
+}
+
+/* ============================================= */
+/* === CSS BARU UNTUK TABLE MANAGEMENT VIEW  === */
+/* ============================================= */
+
+#tableManagementView {
+    padding: 20px;
+    background-color: transparent; /* Warna latar belakang lembut */
+}
+
+.tm-container {
+    display: flex;
+    gap: 25px;
+    max-height: 70vh;
+}
+
+.tm-sidebar {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 10px 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    flex-basis: 150px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;
+    max-width: fit-content;
+}
+
+.tm-month-year {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tm-calendar {
+    flex-direction: column;
+    gap: 8px;
+    max-height: 100%; /* Tinggi konten tidak melebihi card */
+    flex-grow: 1;
+    max-width: fit-content;
+}
+
+.tm-date-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 5px; /* PERBAIKAN: Padding vertikal dikurangi */
+    border-radius: 10px;
+    text-decoration: none;
+    color: #555;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    flex-shrink: 1;
+    width: 120px;
+}
+
+.tm-date-item:hover {
+    background-color: #f5f5f5;
+    border-color: #eee;
+}
+
+.tm-date-item.active {
+    background-color: #fff;
+    border-color: #004D40;
+}
+.tm-date-item.active .tm-day,
+.tm-date-item.active .tm-date {
+    color: #004D40;
+}
+
+.tm-date-item .tm-day {
+    font-size: 10px;
+    font-weight: 500;
+    margin-bottom: 2px; /* PERBAIKAN: Mengatur jarak bawah */
+}
+
+.tm-date-item .tm-date {
+    font-size: 18px; /* PERBAIKAN: Ukuran font disesuaikan agar pas */
+    font-weight: 700;
+    line-height: 1;  /* PENTING: Menghapus spasi ekstra di atas/bawah angka */
+    margin-top: 0; 
+}
+
+.tm-date-item .tm-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #f39c12;
+    border-radius: 50%;
+    margin-top: 6px; /* PERBAIKAN: Jarak ke indikator disesuaikan */
+}
+/* Konten Utama (Kanan) */
+.tm-main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.tm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.tm-header h2 {
+    margin: 0;
+}
+
+.tm-legends {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.legend-item::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.legend-item.available::before { background-color: #2ecc71; } /* hijau */
+.legend-item.booked::before { background-color: #f39c12; } /* oranye */
+.legend-item.occupied::before { background-color: #e74c3c; } /* merah */
+
+.tm-layout-wrapper {
+    display: flex;
+    flex-grow: 1;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+/* Tab Lantai (Indoor/Outdoor) */
+.tm-floor-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tm-floor-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: none;
+    background: #f5f5f5;
+    color: #555;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px 0 0 8px;
+    border-right: 4px solid transparent;
+    transition: all 0.3s;
+}
+
+.tm-floor-btn:hover {
+    background-color: #eef;
+}
+
+.tm-floor-btn.active {
+    background-color: #e8f5e9; /* Warna hijau lembut */
+    color: #004D40;
+    font-weight: bold;
+    border-right-color: #004D40;
+}
+
+/* Denah Meja */
+.tm-table-map-container {
+    flex-grow: 1;
+    position: relative;
+}
+
+.tm-table-map {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #3d4a48; /* Warna hijau gelap sesuai desain */
+    border-radius: 8px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+
+.tm-table-map.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tm-table-wrapper {
+    position: relative;
+}
+
+.tm-table {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.tm-table-name { font-size: 1em; }
+.tm-table-booking { font-size: 0.7em; font-weight: 500; margin-top: 4px; }
+
+/* Status Warna Meja */
+.tm-table.tersedia { background-color: #2ecc71; } /* Tersedia: Putih */
+.tm-table.reservasi { background-color: #f39c12; color: white; } /* Reservasi: Oranye */
+.tm-table.terisi { background-color: #e74c3c; color: white; } /* Terisi: Merah */
+
+/* Kursi */
+.tm-table::before, .tm-table::after {
+    content: '';
+    position: absolute;
+    display: flex;
+    gap: 8px;
+}
+.chair {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.tm-table.horizontal .chair {
+    width: 28%;  /* Lebar kursi relatif terhadap meja */
+    height: 12px; /* Tinggi kursi */
+}
+/* Kursi di atas meja */
+.tm-table.horizontal .chair:nth-child(-n+4) { top: -12px; border-radius: 5px 5px 0 0; }
+/* Kursi di bawah meja */
+.tm-table.horizontal .chair:nth-child(n+5) { bottom: -12px; border-radius: 0 0 5px 5px; }
+
+/* Posisi horizontal untuk 2, 4, 6, 8 kursi */
+.tm-table.horizontal[data-chairs="2"] .chair:nth-child(1),
+.tm-table.horizontal[data-chairs="4"] .chair:nth-child(1), .tm-table.horizontal[data-chairs="4"] .chair:nth-child(3) { left: 15%; }
+
+.tm-table.horizontal[data-chairs="2"] .chair:nth-child(2),
+.tm-table.horizontal[data-chairs="4"] .chair:nth-child(2), .tm-table.horizontal[data-chairs="4"] .chair:nth-child(4) { right: 15%; }
+
+.tm-table.horizontal[data-chairs="6"] .chair:nth-child(1), .tm-table.horizontal[data-chairs="6"] .chair:nth-child(4) { left: 5%; }
+.tm-table.horizontal[data-chairs="6"] .chair:nth-child(2), .tm-table.horizontal[data-chairs="6"] .chair:nth-child(5) { left: 50%; transform: translateX(-50%); }
+.tm-table.horizontal[data-chairs="6"] .chair:nth-child(3), .tm-table.horizontal[data-chairs="6"] .chair:nth-child(6) { right: 5%; }
+
+.tm-table.horizontal[data-chairs="8"] .chair:nth-child(1), .tm-table.horizontal[data-chairs="8"] .chair:nth-child(5) { left: 2%; }
+.tm-table.horizontal[data-chairs="8"] .chair:nth-child(2), .tm-table.horizontal[data-chairs="8"] .chair:nth-child(6) { left: 35%; }
+.tm-table.horizontal[data-chairs="8"] .chair:nth-child(3), .tm-table.horizontal[data-chairs="8"] .chair:nth-child(7) { right: 35%; }
+.tm-table.horizontal[data-chairs="8"] .chair:nth-child(4), .tm-table.horizontal[data-chairs="8"] .chair:nth-child(8) { right: 2%; }
+
+
+/* --- ATURAN KURSI UNTUK MEJA VERTIKAL --- */
+.tm-table.vertical .chair {
+    width: 12px;
+    height: 28%;
+}
+/* Kursi di kiri meja */
+.tm-table.vertical .chair:nth-child(-n+2) { left: -12px; border-radius: 5px 0 0 5px; }
+/* Kursi di kanan meja */
+.tm-table.vertical .chair:nth-child(n+3) { right: -12px; border-radius: 0 5px 5px 0; }
+
+/* Posisi vertikal untuk 2, 4 kursi */
+.tm-table.vertical[data-chairs="2"] .chair:nth-child(1),
+.tm-table.vertical[data-chairs="4"] .chair:nth-child(1), .tm-table.vertical[data-chairs="4"] .chair:nth-child(3) { top: 15%; }
+
+.tm-table.vertical[data-chairs="2"] .chair:nth-child(2),
+.tm-table.vertical[data-chairs="4"] .chair:nth-child(2), .tm-table.vertical[data-chairs="4"] .chair:nth-child(4) { bottom: 15%; }
+
+
+/* ============================================= */
+/* === CSS BARU UNTUK MODAL STATUS MEJA      === */
+/* ============================================= */
+
+.status-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.status-option {
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    background-color: #f9f9f9;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.status-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.status-option.available { border-color: #2ecc71; color: #2ecc71; }
+.status-option.occupied { border-color: #e74c3c; color: #e74c3c; }
+.status-option.booked { border-color: #f39c12; color: #f39c12; }
+
+.status-option.available:hover { background-color: #2ecc71; color: white; }
+.status-option.occupied:hover { background-color: #e74c3c; color: white; }
+.status-option.booked:hover { background-color: #f39c12; color: white; }

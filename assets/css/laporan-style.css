@@ -1,0 +1,395 @@
+body {
+    font-family: 'Kaisei HarunoUmi-Regular';
+    margin: 0;
+    height: 100vh;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('../images/bg-dashboard.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.owner-container {
+    padding: 20px;
+}
+
+.owner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-bottom: -3.5rem;
+    margin-top: -3rem;
+    margin-right: -2rem;
+    margin-left: -3rem;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.logo-text p {
+    margin: 0;
+    color: #333;
+    font-size: 23px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 4rem;
+}
+
+.notification-bell {
+    width: 45px;
+    height: 45px;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.notification-bell:hover {
+    background-color: #e9e9e9;
+}
+
+.notification-bell .fa-bell {
+    font-size: 22px;
+    color: #a98d52;
+}
+
+.separator {
+    height: 40px;
+    width: 1px;
+    background-color: #ddd;
+}
+
+.avatar-frame {
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+.user-role {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Style for the first green bar (Laporan Hari Ini) */
+.green-bar {
+    background-color: #004C41;
+    height: 60px;
+    width: 98%; /* */
+    margin-top: 20px;
+    margin-left: auto; /* */
+    margin-right: auto; /* */
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+.green-bar h2 {
+    color: #FFFFFF;
+    font-size: 28px;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Style for the second green bar (Rincian Transaksi Hari Ini) */
+.green-bar2 {
+    background-color: #004C41;
+    height: 60px;
+    width: 98%; /* */
+    margin-top: 30px;
+    margin-left: auto; /* */
+    margin-right: auto; /* */
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+.green-bar2 h2 {
+    color: #FFFFFF;
+    font-size: 28px;
+    margin: 0;
+    font-weight: 400;
+}
+/* Styling for the dashboard stats section */
+.dashboard-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* Styling for each stat box */
+.stat-box {
+    background-color: #FFFFFF;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px 40px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.stat-title {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.stat-value {
+    font-size: 36px;
+    color: #0E4B3A;
+    margin: 0;
+    font-weight: 700;
+}
+
+.transaction-raw-text-container {
+    background-color: #FFFFFF;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 20px auto; /* Center the container and add vertical margin */
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 98%; /* Set the same width as the green bars */ /* */
+    box-sizing: border-box; /* Include padding and border in the width calculation */
+    text-align: left;
+}
+
+/* Styling for the table inside transaction-raw-text-container */
+.transaction-raw-text-container table {
+    width: 100%; /* Make the table take full width of its container */ /* */
+    border-collapse: collapse; /* Collapse borders for a cleaner look */ /* */
+}
+
+.transaction-raw-text-container th,
+.transaction-raw-text-container td {
+    padding: 10px 15px; /* Add padding for spacing inside cells */ /* */
+    border: 1px solid #ddd; /* Add light grey borders */ /* */
+    /* text-align: left; Hapus ini dari td karena akan diatur per kolom */
+}
+
+.transaction-raw-text-container th {
+    background-color: #004C41; /* Dark green background for headers */ /* */
+    color: #FFFFFF; /* White text for headers */ /* */
+    font-weight: bold; /* Make header text bold */
+    font-size: 18px; /* Slightly larger font for headers */
+}
+
+/* Pastikan header tabel rata tengah */
+.transaction-raw-text-container thead th {
+    text-align: center;
+}
+
+/* Pastikan kolom pertama dan kedua (Kode Pesanan, Pelayan) di body tabel rata kiri */
+.transaction-raw-text-container tbody td:nth-child(1),
+.transaction-raw-text-container tbody td:nth-child(2) {
+    text-align: left;
+}
+
+/* Pastikan kolom terakhir (Total Pesanan) di body tabel tetap rata kanan */
+.transaction-raw-text-container tbody td:last-child {
+    text-align: right; /* */
+}
+
+.transaction-raw-text-container tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light grey background for even rows (zebra stripping) */ /* */
+}
+
+.transaction-raw-text-container tbody tr:hover {
+    background-color: #e0e0e0; /* Highlight row on hover */ /* */
+}
+.transaction-raw-text-container .no-transaction-message {
+    text-align: center !important; /* Memposisikan teks di tengah dan memastikan itu diterapkan */
+    font-style: italic; /* Opsional: membuat teks sedikit miring */
+    color: #555; /* Opsional: mengubah warna teks */
+    padding: 20px; /* Opsional: menambah padding agar ada ruang di sekeliling teks */
+}
+.green-bar3 {
+    background-color: #004C41;
+    height: 60px;
+    width: 98%; /* */
+    margin-top: 30px;
+    margin-left: auto; /* */
+    margin-right: auto; /* */
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+.green-bar3 h2 {
+    color: #FFFFFF;
+    font-size: 28px;
+    margin: 0;
+    font-weight: 400;
+}
+.report-selection-container {
+    display: flex;
+    justify-content: space-between; /* Mendorong konten ke ujung */
+    align-items: flex-start; /* Menjajarkan item ke bagian atas container */
+    width: 98%; /* Menyesuaikan lebar dengan bar hijau */ /* */
+    margin: 30px auto; /* Menambah margin dari konten di atas dan menengahkan */ /* */
+    padding: 20px 0; /* Menambah padding vertikal */
+}
+
+/* Area pemilih tanggal dan tombol Lihat Laporan */
+.date-picker-area {
+    display: flex;
+    align-items: flex-end; /* Menjajarkan input dan tombol di bagian bawah */
+    gap: 15px; /* Jarak antar elemen */
+    margin-left: 20px; /* Sesuaikan sesuai kebutuhan untuk penjajaran dengan konten di atas */
+}
+
+.date-picker-area label {
+    font-size: 20px; /* Ukuran font lebih besar untuk 'Pilih Tanggal' */
+    color: #333;
+    font-weight: bold;
+    margin-right: 10px;
+    align-self: center; /* Menengahkan secara vertikal dengan input tanggal */
+}
+
+.date-input-wrapper {
+    position: relative;
+    border: 1px solid #004C41;
+    border-radius: 5px;
+    padding: 5px 10px; /* <-- Sesuaikan padding agar lebih tipis */
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 30px; /* <-- Sesuaikan tinggi wrapper */
+}
+
+.date-input-wrapper input[type="date"] {
+    border: none;
+    background: transparent;
+    font-size: 16px; /* <-- Sesuaikan ukuran font */
+    padding: 0;
+    outline: none;
+    color: #333;
+    width: 200px; /* <-- Sesuaikan lebar agar lebih panjang (misalnya dari 140px ke 180px) */
+    height: 100%;
+}
+
+/* Menyembunyikan ikon kalender default untuk tampilan yang lebih bersih, lalu menggunakan gambar latar belakang */
+.date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23004C41" class="bi bi-calendar" viewBox="0 0 16 16"><path d="M6 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h2a1 1 0 0 1 1 1v1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1-1zM3 3h2V2H3v1zm6 0h2V2H9v1zM3 4H2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4h-1V3a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v1H3z"/><path d="M4 11V8h1v3H4zm2 0V8h1v3H6zm2-7V1h1v3H8zm0 2V5h1v1H8zm2 0v-1h1v1h-1zm0 2V7h1v1h-1zM4 5V2h1v3H4zm2 0V2h1v3H6zm2 2V4h1v3H8zm0 2V6h1v3H8zm2 0V6h1v3h-1zM4 8v-1h1v1H4zm2 0v-1h1v1H6zm2 2V7h1v3H8zm0 2V9h1v3H8zm2 0v-1h1v2h-1z"/></svg>') center no-repeat;
+    background-size: 20px;
+    opacity: 1;
+    cursor: pointer;
+    width: 40px;
+    height: 20px;
+    margin-left: 5px;
+}
+
+.date-format-hint {
+    position: absolute;
+    bottom: -18px; /* Posisikan di bawah input */
+    left: 0;
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap; /* Mencegah pembungkusan teks */
+}
+
+.lihat-laporan-btn {
+    background-color: #004C41; /* Hijau gelap */
+    color: #fff;
+    padding: 8px 15px; /* <-- Ubah padding di sini (kurangi nilai) */
+    border: none;
+    border-radius: 5px;
+    font-size: 16px; /* <-- Kurangi ukuran font jika perlu */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    height: 40px; /* <-- Sesuaikan tinggi agar lebih kecil, sebelumnya 60px */
+}
+
+.lihat-laporan-btn:hover {
+    background-color: #003a2e; /* Hijau sedikit lebih gelap saat hover */
+}
+
+/* Tombol navigasi (Dashboard, Report) */
+.navigation-buttons-footer {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    background-color: #333;
+    border-radius: 30px;
+    padding: 10px 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+/* Style untuk link pembungkus tombol */
+.nav-btn-footer-link {
+    text-decoration: none; /* Menghilangkan garis bawah default pada link */
+    color: inherit; /* Mewarisi warna teks */
+    display: flex; /* Membuat link menjadi flex container agar tombol di dalamnya bisa diatur */
+    align-items: center; /* Menengahkan tombol di dalam link */
+    justify-content: center;
+}
+
+.nav-btn-footer {
+    background: transparent;
+    border: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-btn-footer:hover {
+    background-color: #555;
+    border-radius: 20px;
+}
+
+.nav-btn-footer i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.nav-btn-footer span {
+    font-size: 14px;
+}
